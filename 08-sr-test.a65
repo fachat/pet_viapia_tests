@@ -1492,14 +1492,14 @@ prm4_fail:
         ldx #>msg_fail
         jsr print_str
         lda FAIL_IDX
-        pha
         jsr print_hex
-        pla
-        cmp #$ff
-        bne prm4_done
         lda #' '
         jsr CHROUT
         lda SR_M4_BYTES
+        jsr print_hex
+        lda #' '
+        jsr CHROUT
+        lda SR_M5_RESULT
         jsr print_hex
 prm4_done:
         lda #$0d
